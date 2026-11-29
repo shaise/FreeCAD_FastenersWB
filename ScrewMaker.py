@@ -620,8 +620,13 @@ class FSScrewMaker(Screw):
                 if l >= min and l <= max:
                     lenlist.append(len)
         else:
-            lens = diamTable
-            lenlist = [length for length in lens[diam] if length not in (None, "")]
+            if isinstance(diamTable, dict):
+                if not diam in diamTable:
+                    return []
+                lens = diamTable[diam]
+            else:
+                lens = diamTable
+            lenlist = [length for length in lens if length not in (None, "")]
         if doSort:
             lenlist.sort(key=FastenerBase.LenStr2Num)
         lenlist = [format(length, "g") if isinstance(length, (int, float)) else length for length in lenlist]

@@ -152,11 +152,6 @@ class Screw:
                                               "def"][fastenerAttribs.Diameter]
         self.LeftHanded = fastenerAttribs.LeftHanded
         
-        if hasattr(fastenerAttribs, "materialParam") and fastenerAttribs.Material == "Default":
-            self.materialParam = FsDefaultMaterialParam
-        elif hasattr(fastenerAttribs, "materialParam"):
-            self.materialParam = FsData[fastenerAttribs.baseType + "material"][fastenerAttribs.Material]
-        
         # self.fastenerLen = l
         # fa.baseType = ST_text
         # fa.calc_diam = ND_text

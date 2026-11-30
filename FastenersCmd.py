@@ -496,7 +496,7 @@ class FSScrewObject(FSBaseObject):
         self.LeftHanded = False
         
         # material attribute
-        self.materialParam = FsDefaultMaterialParam#["Default", "","Standard/Metal/Steel/Steel-Generic.FCMat","System"]
+        self.materialParam = FsDefaultMaterialParam
 
     def onChanged(self, fp, prop):
         if prop != "Type":

@@ -563,6 +563,14 @@ class FSScrewMaker(Screw):
         except KeyError:
             pass
         return res
+    
+    def GetMaterial(self, type, material):
+        type = FSGetTypeAlias(type)
+        if material in FsData[type + "material"]:
+            return FsData[type + "material"][material]
+        elif material == "Default":
+            return FsDefaultMaterialParam
+        return None
 
     def GetAllTcodes(self, type, diam):
         FSGetTypeAlias(type)

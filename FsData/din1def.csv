@@ -48,3 +48,4 @@
 "DIN1material"
 "Name","StdDesignation","FCmaterial","FClibrary"
 "9 SMnPb 28 K","St","Standard/Metal/Steel/Steel-Generic.FCMat","System"
+"Test","TEST","Machining/BalsaWood.FCMat","System"

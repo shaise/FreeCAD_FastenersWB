@@ -35,6 +35,7 @@ import FSutils
 from FSutils import iconPath
 from FSAliases import FSGetIconAlias, FSGetTypeAlias
 from FreeCAD import Units
+from FreeCAD import Materials
 
 translate = FreeCAD.Qt.translate
 screwMaker = ScrewMaker.Instance
@@ -912,6 +913,15 @@ class FSScrewObject(FSBaseObject):
         if hasattr(fp, 'Tolerance'):
             fp.Tolerance = screwMaker.GetTableProperty(fp.Type, fp.Diameter, "tolerance", None)
 
+        # Material changes
+        if hasattr(fp, 'Material'):
+            if fp.Material == "Default":
+                self.materialParam = FsDefaultMaterialParam
+            else :
+                self.materialParam = screwMaker.GetMaterial(fp.Type, fp.Material)
+            StdDesignation, FCmaterial, FClibrary = self.materialParam
+            material = Materials.MaterialManager().getMaterialByPath(FCmaterial, FClibrary)
+            fp.ShapeMaterial = material
 
         screwMaker.updateFastenerParameters()
 

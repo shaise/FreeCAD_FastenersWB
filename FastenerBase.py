@@ -48,7 +48,7 @@ commandsToolbarText = translate("FastenerBase", "FS Commands")
 FsUseGetSetState = ((FreeCAD.Version()[0] + "." + FreeCAD.Version()[1]) < "0.22") or (
     FreeCAD.Version()[5] == "LinkDaily"
 )
-FsDefaultMaterialParam = ["Default", "", "Standard/Default.FCMat", "System"]
+FsDefaultMaterialParam = ["", "Standard/Default.FCMat", "System"]
 
 # function to open a csv file and convert it to a dictionary
 FsData = {}

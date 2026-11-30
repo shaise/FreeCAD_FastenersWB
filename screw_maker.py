@@ -95,7 +95,7 @@ import importlib
 
 import re
 import FastenerBase
-from FastenerBase import FsData, FsDefaultMaterialParam
+from FastenerBase import FsData
 from FastenerBase import FSFaceMaker
 import FSutils
 
@@ -151,7 +151,6 @@ class Screw:
             fastenerAttribs.dimTable = FsData[fastenerAttribs.baseType +
                                               "def"][fastenerAttribs.Diameter]
         self.LeftHanded = fastenerAttribs.LeftHanded
-        
         # self.fastenerLen = l
         # fa.baseType = ST_text
         # fa.calc_diam = ND_text

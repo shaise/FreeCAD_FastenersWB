@@ -12,7 +12,7 @@
 import FreeCAD
 from screw_maker import Screw
 from screw_maker import FsData
-from FastenerBase import FsTitles
+from FastenerBase import FsTitles, FsDefaultMaterialParam
 import FastenerBase
 from FastenerBase import FSParam
 from FSAliases import FSGetTypeAlias, FSAppendAliasesToTable
@@ -553,6 +553,15 @@ class FSScrewMaker(Screw):
         res = list(FsData[type + "def"].keys())
         if "Unit" in res:
             res.remove("Unit")
+        return res
+
+    def GetAllMaterials(self, type):
+        type = FSGetTypeAlias(type)
+        res = ["Default"]
+        try:
+            res += list(FsData[type + "material"].keys())
+        except KeyError:
+            pass
         return res
 
     def GetAllTcodes(self, type, diam):

@@ -86,9 +86,10 @@ def stdDesignatorTaperedPin(self, fa):
             designator = f"Taper pin ISO 2339 - {fa.Surface} - {d_1} x {lengthStr}"
     if fa.baseType == "DIN1":
         dia, cham, radius, tolerance = fa.dimTable
+        Name, StdDesignation, FCmaterial, FClibrary = fa.materialParam
         if length % 1 != 0:
-            designator = f"Taper pin DIN 1 - {fa.Surface} {dia} x {length}"
+            designator = f"Taper pin DIN 1 - {fa.Surface} {dia} x {length} - {StdDesignation}"
         else:
-            designator = f"Taper pin DIN 1 - {fa.Surface} {dia} x {lengthStr}"
+            designator = f"Taper pin DIN 1 - {fa.Surface} {dia} x {lengthStr} - {StdDesignation}"
         d_1, c, r, surface = fa.dimTable
     return designator

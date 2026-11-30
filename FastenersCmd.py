@@ -28,7 +28,7 @@ import FreeCAD
 import os
 import re
 import FastenerBase
-from FastenerBase import FSParam
+from FastenerBase import FSParam, FsDefaultMaterialParam
 from FastenerBase import FSBaseObject
 import ScrewMaker
 import FSutils
@@ -64,43 +64,43 @@ translate("FastenerCmdTreeView", "Pin")
 translate("FastenerCmdTreeView", "Thumbscrew")
 
 # fmt: off
-ScrewParameters = {"Type", "Diameter",
+ScrewParameters = {"Type","Material", "Diameter",
                    "MatchOuter", "Thread", "LeftHanded", "Length"}
-ScrewParametersLC = {"Type", "Diameter", "MatchOuter",
+ScrewParametersLC = {"Type","Material", "Diameter", "MatchOuter",
                      "Thread", "LeftHanded", "Length", "LengthCustom"}
-RodParameters = {"Type", "Diameter", "MatchOuter", "Thread",
+RodParameters = {"Type","Material", "Diameter", "MatchOuter", "Thread",
                  "LeftHanded", "lengthArbitrary",  "DiameterCustom", "PitchCustom"}
-TrapezoidRodParameters = {"Type", "Diameter", "Pitch", "NumStarts", "Thread",
+TrapezoidRodParameters = {"Type","Material", "Diameter", "Pitch", "NumStarts", "Thread",
                  "lengthArbitrary",  "DiameterCustom", "PitchCustom"}
-NutParameters = {"Type", "Diameter", "MatchOuter", "Thread", "LeftHanded"}
-WoodInsertParameters = {"Type", "Diameter", "MatchOuter", "Thread", "LeftHanded"}
-HeatInsertParameters = {"Type", "Diameter", "lengthArbitrary", "ExternalDiam", "MatchOuter",
+NutParameters = {"Type","Material", "Diameter", "MatchOuter", "Thread", "LeftHanded"}
+WoodInsertParameters = {"Type","Material", "Diameter", "MatchOuter", "Thread", "LeftHanded"}
+HeatInsertParameters = {"Type","Material", "Diameter", "lengthArbitrary", "ExternalDiam", "MatchOuter",
                         "Thread", "LeftHanded"}
-WasherParameters = {"Type", "Diameter", "MatchOuter"}
-PCBStandoffParameters = {"Type", "Diameter", "MatchOuter", "Thread",
+WasherParameters = {"Type","Material", "Diameter", "MatchOuter"}
+PCBStandoffParameters = {"Type","Material", "Diameter", "MatchOuter", "Thread",
                          "LeftHanded", "ThreadLength", "LenByDiamAndWidth", "LengthCustom", "widthCode"}
-PCBSpacerParameters = {"Type", "Diameter", "MatchOuter", "Thread",
+PCBSpacerParameters = {"Type","Material", "Diameter", "MatchOuter", "Thread",
                        "LeftHanded", "LenByDiamAndWidth", "LengthCustom", "widthCode"}
-PEMPressNutParameters = {"Type", "Diameter",
+PEMPressNutParameters = {"Type","Material", "Diameter",
                          "MatchOuter", "Thread", "LeftHanded", "ThicknessCode"}
-PEMStandoffParameters = {"Type", "Diameter", "MatchOuter",
+PEMStandoffParameters = {"Type","Material", "Diameter", "MatchOuter",
                          "Thread", "LeftHanded", "Length", "blindness"}
-RetainingRingParameters = {"Type", "Diameter", "MatchOuter"}
-PinParameters = {"Type", "Diameter", "Length", "LengthCustom", "LeftHanded", "Thread"}
-PinParametersSurface = {"Type", "Diameter", "Length", "LengthCustom", "LeftHanded", "Thread", "Surface"}
-PinParametersTolerance = {"Type", "Diameter", "Length", "LengthCustom", "LeftHanded", "Thread", "Tolerance"}
-TSlotNutParameters = { "Type", "Diameter", "MatchOuter",
+RetainingRingParameters = {"Type","Material", "Diameter", "MatchOuter"}
+PinParameters = {"Type","Material", "Diameter", "Length", "LengthCustom", "LeftHanded", "Thread"}
+PinParametersSurface = {"Type","Material", "Diameter", "Length", "LengthCustom", "LeftHanded", "Thread", "Surface"}
+PinParametersTolerance = {"Type","Material", "Diameter", "Length", "LengthCustom", "LeftHanded", "Thread", "Tolerance"}
+TSlotNutParameters = { "Type","Material", "Diameter", "MatchOuter",
                         "Thread", "LeftHanded", "SlotWidth" }
-TSlotBoltParameters = { "Type", "Diameter", "Length", "LengthCustom",
+TSlotBoltParameters = { "Type","Material", "Diameter", "Length", "LengthCustom",
                        "MatchOuter", "Thread", "LeftHanded", "SlotWidth" }
-HexKeyParameters = { "Type", "Diameter", "MatchOuter", "KeySize" }
-NailParameters = { "Type", "Diameter", "MatchOuter", }
-WN14xxParameters = {"Type", "Diameter",
+HexKeyParameters = { "Type","Material", "Diameter", "MatchOuter", "KeySize" }
+NailParameters = { "Type","Material", "Diameter", "MatchOuter", }
+WN14xxParameters = {"Type","Material", "Diameter",
                    "MatchOuter", "Thread", "Length"}
-BushingParameters = {"Type", "Diameter", "ExternalDiam", "Length", "LengthCustom", "BushingCamferAngle"}
+BushingParameters = {"Type","Material", "Diameter", "ExternalDiam", "Length", "LengthCustom", "BushingCamferAngle"}
 
 # this is a list of all possible fastener attribs
-FastenerAttribs = ['Type', 'Diameter', 'Thread', 'LeftHanded', 'MatchOuter', 'Length',
+FastenerAttribs = ['Type',"Material", 'Diameter', 'Thread', 'LeftHanded', 'MatchOuter', 'Length',
                    'LengthCustom', 'Width', 'DiameterCustom', 'PitchCustom', 'Tcode',
                    'Blind', 'ScrewLength', "SlotWidth", 'ExternalDiam', 'ChamferAngle', 'KeySize',
                    "NumStarts", "Pitch", "Surface", "Tolerance"]
@@ -426,7 +426,6 @@ FastenersStandardMap = {"ScrewTapInch": "ASME", "ScrewDieInch": "ASME", "Threade
                         "ScrewTapBSPP": "BSPP", "ScrewDieBSPP": "BSPP" }
 # fmt: on
 
-
 def FSGetStandardFromType(type):
     if type in FastenersStandardMap:
         return FastenersStandardMap[type]
@@ -494,6 +493,9 @@ class FSScrewObject(FSBaseObject):
         # some extra params
         self.dimTable = None
         self.LeftHanded = False
+        
+        # material attribute
+        self.materialParam = FsDefaultMaterialParam#["Default", "","Standard/Metal/Steel/Steel-Generic.FCMat","System"]
 
     def onChanged(self, fp, prop):
         if prop != "Type":
@@ -578,6 +580,15 @@ class FSScrewObject(FSBaseObject):
         else:
             diameter = obj.Diameter
         params = FSGetParams(type)
+        
+        if not hasattr(obj, "Material"):
+            materials = screwMaker.GetAllMaterials(type)
+            obj.addProperty("App::PropertyEnumeration", "Material", "Parameters", translate(
+                "FastenerCmd", "Material")).Material = materials
+            material = materials[0]
+            if hasattr(obj, "material"):
+                # backward compatible to lowercase params
+                obj.Material = material = obj.material
 
         # Pitch parameters
         if "Pitch" in params and not hasattr(obj, "Pitch"):

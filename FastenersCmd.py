@@ -587,9 +587,6 @@ class FSScrewObject(FSBaseObject):
             obj.addProperty("App::PropertyEnumeration", "Material", "Parameters", translate(
                 "FastenerCmd", "Material")).Material = materials
             material = materials[0]
-            if hasattr(obj, "material"):
-                # backward compatible to lowercase params
-                obj.Material = material = obj.material
 
         # Pitch parameters
         if "Pitch" in params and not hasattr(obj, "Pitch"):

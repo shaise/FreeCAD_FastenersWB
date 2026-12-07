@@ -326,9 +326,11 @@ FSScrewCommandTable = {
     "DIN6319D": (translate("FastenerCmd", "Conical seat"), WasherGroup, WasherParameters),
     "DIN6319G": (translate("FastenerCmd", "Conical seat"), WasherGroup, WasherParameters),
     "DIN6340": (translate("FastenerCmd", "Washers for clamping devices"), WasherGroup, WasherParameters),
+    "DIN125A": (translate("FastenerCmd", "Plain washers - Internal chamfer"), WasherGroup, WasherParameters),
+    "DIN125B": (translate("FastenerCmd", "Plain washers - Internal and external chamfer"), WasherGroup, WasherParameters),
     "ISO7089": (translate("FastenerCmd", "Plain washers - Normal series"), WasherGroup, WasherParameters),
     "ISO7090": (translate("FastenerCmd", "Plain Washers, chamfered - Normal series"), WasherGroup, WasherParameters),
-    # "ISO7091": (translate("FastenerCmd", "Plain washer - Normal series - Product Grade C"), WasherGroup, WasherParameters),   # same as 7089??
+    #"ISO7091": (translate("FastenerCmd", "Plain washer - Normal series - Product Grade C"), WasherGroup, WasherParameters),   # same as 7089??
     "ISO7092": (translate("FastenerCmd", "Plain washers - Small series"), WasherGroup, WasherParameters),
     "ISO7093-1": (translate("FastenerCmd", "Plain washers - Large series"), WasherGroup, WasherParameters),
     "ISO7094": (translate("FastenerCmd", "Plain washers - Extra large series"), WasherGroup, WasherParameters),

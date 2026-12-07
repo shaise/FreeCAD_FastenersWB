@@ -235,6 +235,8 @@ screwTables = {
     "ISO7049-C": ("Screw", "makeSelfTappingScrew"),
     "ISO7049-F": ("Screw", "makeSelfTappingScrew"),
     "ISO7049-R": ("Screw", "makeSelfTappingScrew"),
+    "DIN125A": ("Washer", "makeWasher"),
+    "DIN125B": ("Washer", "makeWasher"),
     "ISO7089": ("Washer", "makeWasher"),
     "ISO7090": ("Washer", "makeWasher"),
     "ISO7091": ("Washer", "makeWasher"),

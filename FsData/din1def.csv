@@ -44,3 +44,8 @@
 "30 mm","60","260"
 "40 mm","70","260"
 "50 mm","80","260"
+
+"DIN1material"
+"Name","StdDesignation","FCmaterial","FClibrary"
+"9 SMnPb 28 K","St","Standard/Metal/Steel/Steel-Generic.FCMat","System"
+"Test","TEST","Machining/BalsaWood.FCMat","System"

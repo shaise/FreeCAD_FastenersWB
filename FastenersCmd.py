@@ -355,8 +355,8 @@ FSScrewCommandTable = {
     "PEMPressNut": (translate("FastenerCmd", "PEM Self Clinching nut"), InsertGroup, PEMPressNutParameters),
     "PEMStandoff": (translate("FastenerCmd", "PEM Self Clinching standoff"), InsertGroup, PEMStandoffParameters),
     "PEMStud": (translate("FastenerCmd", "PEM Self Clinching stud"), InsertGroup, ScrewParameters),
-    "PCBSpacer": (translate("FastenerCmd", "Wurth WA-SSTII PCB spacer"), InsertGroup, PCBSpacerParameters),
-    "PCBStandoff": (translate("FastenerCmd", "Wurth WA-SSTII  PCB standoff"), InsertGroup, PCBStandoffParameters),
+    "PCBSpacer": (translate("FastenerCmd", "Wurth WA-SSTII/WA-SBRII/WA-SPAII PCB spacer"), InsertGroup, PCBSpacerParameters),
+    "PCBStandoff": (translate("FastenerCmd", "Wurth WA-SSTIE/WA-SBRIE/WA-SPAIE PCB standoff"), InsertGroup, PCBStandoffParameters),
     "4PWTI": (translate("FastenerCmd", "4 Prong Wood Thread Insert (DIN 1624 Tee nuts)"), InsertGroup, WoodInsertParameters),
 
     # RetainingRingGroup

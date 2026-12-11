@@ -27,7 +27,7 @@
 from screw_maker import *
 import FastenerBase
 
-# PCB spacers / Wurth standard WA-SSTII
+# PCB spacers / Wurth standard WA-SSTII/WA-SBRII/WA-SPAII
 
 def pspMakeFace(m, sw, l, id, thl):
     id2 = id / 2.0

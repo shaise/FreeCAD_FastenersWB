@@ -27,7 +27,7 @@
 from screw_maker import *
 import FastenerBase
 
-# PCB standoffs / Wurth standard WA-SSTII
+# PCB standoffs / Wurth standard WA-SSTIE/WA-SBRIE/WA-SPAIE
 
 def psMakeFace(m, sw, lo, l, id):
     id2 = id / 2.0

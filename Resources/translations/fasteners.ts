@@ -1369,12 +1369,12 @@
     </message>
     <message>
         <location filename="../../FastenersCmd.py" line="351"/>
-        <source>Wurth WA-SSTII PCB spacer</source>
+        <source>Wurth WA-SSTII/WA-SBRII/WA-SPAII PCB spacer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../FastenersCmd.py" line="352"/>
-        <source>Wurth WA-SSTII  PCB standoff</source>
+        <source>Wurth WA-SSTIE/WA-SBRIE/WA-SPAIE PCB standoff</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

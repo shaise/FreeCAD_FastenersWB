@@ -262,6 +262,7 @@ screwTables = {
     "DIN464": ("Screw", "makeThumbScrew"),
     "DIN465": ("Screw", "makeThumbScrew"),
     "DIN653": ("Screw", "makeThumbScrew"),
+    "ULHCS": ("Screw", "makeULHCScrew"),
     "ISO4032": ("Nut", "makeHexNut"),
     "ISO4033": ("Nut", "makeHexNut"),
     "ISO4034": ("Nut", "makeHexNut"),

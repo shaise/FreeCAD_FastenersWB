@@ -120,6 +120,7 @@ screwobj = sm.createFastener('ISO7046', 'M6', '8', 'simple')
 </details>
 
 #### Release Notes
+* V0.6.06  18 Dec 2026:  Add Ultra Low Head Capscrews.  
 * V0.6.05  13 Dec 2026:  Add missing PCB spacers and standoffs by @silvinor.  
 * V0.6.04  07 Dec 2026:  Add DIN125 Plain washers.  
 * V0.6.03  29 Nov 2026:  Fix bug when no outer diam table available.  

@@ -173,6 +173,7 @@ FSScrewCommandTable = {
     "ISO7380-1": (translate("FastenerCmd", "Hexagon socket button head screw"), HexagonSocketGroup, ScrewParametersLC),
     "ISO7380-2": (translate("FastenerCmd", "Hexagon socket button head screws with collar"), HexagonSocketGroup, ScrewParametersLC),
     "ISO10642": (translate("FastenerCmd", "Hexagon socket countersunk head screw"), HexagonSocketGroup, ScrewParametersLC),
+    "ULHCS": (translate("FastenerCmd", "Hexagon socket ultra low head capscrews"), HexagonSocketGroup, ScrewParametersLC),
 
     # HexalobularSocketGroup
 
@@ -311,10 +312,10 @@ FSScrewCommandTable = {
     # TSlotGroup
 
     "DIN508": (translate("FastenerCmd", "T-Slot nuts"), TSlotGroup, TSlotNutParameters),
-    "GN505": (translate("FastenerCmd", "GN 505 Serrated Quarter-Turn T-Slot nuts"), TSlotGroup, TSlotNutParameters),
-    "GN505.4": (translate("FastenerCmd", "GN 505.4 Serrated T-Slot Bolts"), TSlotGroup, TSlotBoltParameters),
-    "GN506": (translate("FastenerCmd", "GN 506 T-Slot nuts to swivel in"), TSlotGroup, TSlotNutParameters),
-    "GN507": (translate("FastenerCmd", "GN 507 T-Slot sliding nuts"), TSlotGroup, TSlotNutParameters),
+    "GN505": (translate("FastenerCmd", "Serrated Quarter-Turn T-Slot nuts"), TSlotGroup, TSlotNutParameters),
+    "GN505.4": (translate("FastenerCmd", "Serrated T-Slot Bolts"), TSlotGroup, TSlotBoltParameters),
+    "GN506": (translate("FastenerCmd", "T-Slot nuts to swivel in"), TSlotGroup, TSlotNutParameters),
+    "GN507": (translate("FastenerCmd", "T-Slot sliding nuts"), TSlotGroup, TSlotNutParameters),
     "ISO299": (translate("FastenerCmd", "T-Slot nuts"), TSlotGroup, TSlotNutParameters),
 
     # WasherGroup
@@ -335,7 +336,7 @@ FSScrewCommandTable = {
     "ISO7093-1": (translate("FastenerCmd", "Plain washers - Large series"), WasherGroup, WasherParameters),
     "ISO7094": (translate("FastenerCmd", "Plain washers - Extra large series"), WasherGroup, WasherParameters),
     "ISO8738": (translate("FastenerCmd", "Plain washers for clevis pins"), WasherGroup, WasherParameters),
-    "NFE27-619": (translate("FastenerCmd", "NFE27-619 Countersunk washer"), WasherGroup, WasherParameters),
+    "NFE27-619": (translate("FastenerCmd", "Countersunk washer"), WasherGroup, WasherParameters),
 
     # ThreadedRodGroup
 
@@ -422,7 +423,7 @@ FSScrewCommandTable = {
     "ISO4379F": (translate("FastenerCmd", "Plain bearing bushing, type F"), BushingGroup, BushingParameters),
 }
 
-FatenersStandards = { "ASME", "DIN", "ISO", "SAE", "EN", "GOST", "BSPP", "WN" }
+FatenersStandards = { "ASME", "DIN", "ISO", "SAE", "EN", "GOST", "BSPP", "WN", "GN" }
 FastenersStandardMap = {"ScrewTapInch": "ASME", "ScrewDieInch": "ASME", "ThreadedRodInch": "ASME",
                         "ThreadedRod": "DIN", "ScrewTap": "ISO", "ScrewDie": "ISO",
                         "ScrewTapBSPP": "BSPP", "ScrewDieBSPP": "BSPP" }
@@ -443,7 +444,7 @@ def FSGetTypePretty(type):
     for std in FatenersStandards:
         if type.startswith(std):
             return std + " " + type[len(std):]
-    return "other"
+    return type
 
 
 def FSGetParams(type):
@@ -1093,7 +1094,7 @@ if FSutils.isGuiLoaded():
         group = FSScrewCommandTable[type][CMD_GROUP]
         # Don't add the command to the toolbar for this session if the user has
         # disabled the standard type in the preferences page:
-        if not enabled_fastener_toolbutton_types[FSGetStandardFromType(type)]:
+        if type in enabled_fastener_toolbutton_types and not enabled_fastener_toolbutton_types[FSGetStandardFromType(type)]:
             group = "Other " + group
         FastenerBase.FSCommands.append(cmd, "screws", group)
 

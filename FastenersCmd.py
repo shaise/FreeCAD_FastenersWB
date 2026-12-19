@@ -1094,7 +1094,8 @@ if FSutils.isGuiLoaded():
         group = FSScrewCommandTable[type][CMD_GROUP]
         # Don't add the command to the toolbar for this session if the user has
         # disabled the standard type in the preferences page:
-        if type in enabled_fastener_toolbutton_types and not enabled_fastener_toolbutton_types[FSGetStandardFromType(type)]:
+        std = FSGetStandardFromType(type)
+        if std in enabled_fastener_toolbutton_types and not enabled_fastener_toolbutton_types[std]:
             group = "Other " + group
         FastenerBase.FSCommands.append(cmd, "screws", group)
 

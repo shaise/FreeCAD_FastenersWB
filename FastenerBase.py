@@ -1147,6 +1147,10 @@ if FSutils.isGuiLoaded():
         def AddPin(self, obj, cnt):
             self.AddFastener(obj.Type + translate("Fastenerbase", " Pin ") + obj.Diameter + "x" + obj.Length, cnt)
 
+        def AddInsert(self, obj, cnt):
+            self.AddFastener(obj.Type + translate("Fastenerbase", " Insert ") + obj.Diameter + "x" + str(obj.Length), cnt)
+
+
         def IsActive(self):
             return Gui.ActiveDocument is not None
 

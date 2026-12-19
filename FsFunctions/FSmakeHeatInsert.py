@@ -50,9 +50,14 @@ def iutMakeFace(d, a, e, c, c1, k1, k2, k3, k4, k5):
 
 
 def makeHeatInsert(self, fa):
-    D, A, E, C, s1, s2 = fa.dimTable
+    if fa.baseType == "IUTHeatInsert":
+        D, A, E, C, s1, s2 = fa.dimTable
+        P = FsData["ISO262def"][fa.Diameter][0]
+    else: # UNCHeatInsert
+        tpi, A, E, C, s1, s2 = fa.dimTable
+        P = 25.4 / tpi
+
     oD = self.getDia(fa.Diameter, True)
-    P = FsData["ISO262def"][fa.Diameter][0]
     iD = self.GetInnerThreadMinDiameter(oD, P)
  
     len =  FastenerBase.LenStr2Num(fa.Length)

@@ -121,6 +121,8 @@ screwobj = sm.createFastener('ISO7046', 'M6', '8', 'simple')
 
 #### Release Notes
 * V0.6.07  19 Dec 2026:  Fix missing inserts in BOM.  
+                       - Fix Thumb screw generation.  
+                       - Add UNC standard heat inserts.  
 * V0.6.06  18 Dec 2026:  Add Ultra Low Head Capscrews.  
 * V0.6.05  13 Dec 2026:  Add missing PCB spacers and standoffs by @silvinor.  
 * V0.6.04  07 Dec 2026:  Add DIN125 Plain washers.  

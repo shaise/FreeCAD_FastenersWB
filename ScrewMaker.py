@@ -366,6 +366,7 @@ screwTables = {
     "PCBStandoff": ("Standoff", "makePCBStandoff"),
     "PCBSpacer": ("Spacer", "makePCBSpacer"),
     "IUTHeatInsert": ("Insert", "makeHeatInsert"),
+    "UNCHeatInsert": ("Insert", "makeHeatInsert"),
     "DIN471": ("RetainingRing", "makeExternalRetainingRing"),
     "DIN472": ("RetainingRing", "makeInternalRetainingRing"),
     "DIN6799": ("RetainingRing", "makeEClip"),

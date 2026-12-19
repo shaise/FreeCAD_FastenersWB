@@ -353,6 +353,7 @@ FSScrewCommandTable = {
     # InsertGroup
 
     "IUTHeatInsert": (translate("FastenerCmd", "IUT[A/B/C] Heat Staked Metric Insert"), InsertGroup, HeatInsertParameters),
+    "UNCHeatInsert": (translate("FastenerCmd", "IUT[A/B/C] Heat Staked Unified Insert"), InsertGroup, HeatInsertParameters),
     "PEMPressNut": (translate("FastenerCmd", "PEM Self Clinching nut"), InsertGroup, PEMPressNutParameters),
     "PEMStandoff": (translate("FastenerCmd", "PEM Self Clinching standoff"), InsertGroup, PEMStandoffParameters),
     "PEMStud": (translate("FastenerCmd", "PEM Self Clinching stud"), InsertGroup, ScrewParameters),

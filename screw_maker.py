@@ -1021,6 +1021,7 @@ class Screw:
         - D: major diameter
         - P: pitch
         """
+        P = float(P) # make sure P is float
         H_5_8 = FsData["ISO68-1def"][str(P)][1]
         return D - 2 * H_5_8
 
@@ -1031,6 +1032,7 @@ class Screw:
         - D: major diameter
         - P: pitch
         """
+        P = float(P) # make sure P is float
         H_3_8 = FsData["ISO68-1def"][str(P)][2]
         return D - 2 * H_3_8
 

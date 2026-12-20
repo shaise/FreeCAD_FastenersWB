@@ -120,6 +120,7 @@ screwobj = sm.createFastener('ISO7046', 'M6', '8', 'simple')
 </details>
 
 #### Release Notes
+* V0.6.08  20 Dec 2026:  Add NFE25-14 washers.  
 * V0.6.07  19 Dec 2026:  Fix missing inserts in BOM.  
                        - Fix Thumb screw generation.  
                        - Add UNC standard heat inserts.  

@@ -56,9 +56,12 @@ def makeWasher(self, fa): # dynamically loaded method of class Screw
         d1_min, d2_max, h = fa.dimTable
     elif SType[:3] == 'ASM':
         d1_min, d2_max, h = fa.dimTable
-    elif SType[:3] == 'NFE':
+    elif SType[:5] == 'NFE27':
         d1_min, d2_max, d3, h, h_min = fa.dimTable
-
+    elif SType[:5] == 'NFE25':
+        d2tab = {}
+        d1_min, h, d2tab['Z'], d2tab['M'], d2tab['L'] = fa.dimTable
+        d2_max = d2tab[SType[9]]
 
     if SType[:6] == 'DIN125':
         rin = d1_min / 2.0

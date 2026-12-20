@@ -337,6 +337,9 @@ FSScrewCommandTable = {
     "ISO7094": (translate("FastenerCmd", "Plain washers - Extra large series"), WasherGroup, WasherParameters),
     "ISO8738": (translate("FastenerCmd", "Plain washers for clevis pins"), WasherGroup, WasherParameters),
     "NFE27-619": (translate("FastenerCmd", "Countersunk washer"), WasherGroup, WasherParameters),
+    "NFE25-514Z": (translate("FastenerCmd", "Plain washers - Z series"), WasherGroup, WasherParameters),
+    "NFE25-514M": (translate("FastenerCmd", "Plain washers - M series"), WasherGroup, WasherParameters),
+    "NFE25-514L": (translate("FastenerCmd", "Plain washers - L series"), WasherGroup, WasherParameters),
 
     # ThreadedRodGroup
 

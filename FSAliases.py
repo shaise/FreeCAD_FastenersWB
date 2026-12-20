@@ -43,6 +43,9 @@ FSIconAliases = {
     'ISO12126' : 'ISO7044',
     'ISO15071' : 'EN1662',
     'ISO15072' : 'EN1662',
+    'NFE25-514Z' : 'ISO7092',
+    'NFE25-514M' : 'ISO7093-1',
+    'NFE25-514L' : 'ISO7094',
 }
 
 # a table to reuse similar type standards

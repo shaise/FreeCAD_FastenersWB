@@ -47,4 +47,5 @@
 
 "DIN1material"
 "Name","StdDesignation","FCmaterial","FClibrary"
-"9 SMnPb 28 K","St","Standard/Metal/Steel/Steel-Generic.FCMat","System"
+"9 SMnPb 28 K DIN 1651","St","Standard/Metal/Steel/Steel-Generic.FCMat","System"
+"St50 K DIN 1652","St","Standard/Metal/Steel/Steel-Generic.FCMat","System"

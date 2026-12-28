@@ -30,7 +30,9 @@ from screw_maker import *
 
 def makeTrapezoidRod(self, fa):
     """make a length of standard threaded rod"""
-    dia = self.getDia(fa.calc_diam, False)
+    SType = fa.baseType
+    isext = SType == "DIN103Tap"
+    dia = self.getDia(fa.calc_diam, isext)
     rad = dia / 2
     if not fa.Thread:
         screw = Part.makeCylinder(rad, fa.calc_len)
@@ -48,14 +50,17 @@ def makeTrapezoidRod(self, fa):
         else:
             ac = float(FsData[fa.Type + "clearance"][fa.calc_pitch][0])
             
-        rin = rad - 0.5 * P - ac
+        if isext: 
+            rin = rad - 0.5 * P
+        else:
+            rin = rad - 0.5 * P - ac
         if rin <= 0.2 * P:
             raise ValueError(
                 f"Diameter {dia} is too small for the given pitch {P}"
             )
         lenExtra = fa.calc_len + 2 * P
         screw = Part.makeCylinder(rin, lenExtra)
-        tool = self.CreateDin103ThreadTool(dia, P, ac, lenExtra, fa.NumStarts)
+        tool = self.CreateDin103ThreadTool(dia, P, ac, lenExtra, fa.NumStarts, isext)
         screw = screw.fuse(tool)
         screw.translate(FreeCAD.Vector(0, 0, -P))
         tool = Part.makeCylinder(dia, P * 2)

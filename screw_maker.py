@@ -291,7 +291,7 @@ class Screw:
         H = P * cos30  # Thread depth H
         return dia - H * 5.0 / 4.0 + addEpsilon
 
-    def CreateDin103ThreadTool(self, dia: float, P: float, ac: float, blen: float, ns: int) -> Part.Shape:
+    def CreateDin103ThreadTool(self, dia: float, P: float, ac: float, blen: float, ns: int, isext:bool) -> Part.Shape:
         """Returns a shape that can be fuzed to a shaft to create a
         DIN 103 trapezoidal screw thread.
         Parameters:
@@ -301,8 +301,10 @@ class Screw:
         - ac: inner spacing
         - blen: thread length
         - ns: number of starts (e.g: 2 for a double-start thread)
+        - isext: true if the thread is external
         """
         margin = 0.1 * P  # margin to ensure proper fusion with the shaft
+        offs = 0
         ro = dia / 2.0
         b = 0.5 * P * (1.0 - tan15)
         h3 = 0.5 * P + ac + margin
@@ -315,11 +317,16 @@ class Screw:
                 f"Thread length {blen} is too short for given pitch {P}"
             )
 
+        if isext:
+            offs = ac * tan15
+            b = b - 2.0 * offs
+            ri = ri + ac
+
         fm = FastenerBase.FSFaceMaker()
-        fm.AddPoint(ri, 0)
-        fm.AddPoint(ri + h3, b2)
-        fm.AddPoint(ri + h3, b2 + b)
-        fm.AddPoint(ri, b2 * 2.0 + b)
+        fm.AddPoint(ri, offs)
+        fm.AddPoint(ri + h3, offs + b2)
+        fm.AddPoint(ri + h3, offs + b2 + b)
+        fm.AddPoint(ri, offs + b2 * 2.0 + b)
         thread_profile_wire = fm.GetClosedWire()
         # Part.show(thread_profile_wire, "thread_profile_wire")
         # make the helical paths to sweep along

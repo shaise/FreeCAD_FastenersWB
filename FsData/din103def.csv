@@ -1,5 +1,7 @@
 "DIN103def"
 "DIN103pitch"
+"DIN103Tapdef"
+"DIN103Tappitch"
 "Dia","pitch"
 "Unit","mm"
 "Tr8","1.5"
@@ -69,6 +71,7 @@
 "Tr300","24 12 44"
 
 "DIN103clearance"
+"DIN103Tapclearance"
 "pitch","ac"
 1.5,0.15
 2,0.25

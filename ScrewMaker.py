@@ -363,6 +363,7 @@ screwTables = {
     "ThreadedRod": ("ThreadedRod", "makeThreadedRod"),
     "ThreadedRodInch": ("ThreadedRod", "makeThreadedRod"),
     "DIN103": ("ThreadedRod", "makeTrapezoidRod"),
+    "DIN103Tap": ("ScrewTap", "makeTrapezoidRod"),
     "PEMPressNut": ("PressNut", "makePEMPressNut"),
     "PEMStandoff": ("Standoff", "makePEMStandoff"),
     "PEMStud": ("Stud", "makePEMStud"),

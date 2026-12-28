@@ -46,6 +46,7 @@ FSIconAliases = {
     'NFE25-514Z' : 'ISO7092',
     'NFE25-514M' : 'ISO7093-1',
     'NFE25-514L' : 'ISO7094',
+    'DIN103Tap' : 'ScrewTap'
 }
 
 # a table to reuse similar type standards

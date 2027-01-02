@@ -43,3 +43,8 @@
 "30 mm","32","200"
 "40 mm","40","200"
 "50 mm","50","200"
+
+"DIN7material"
+"Name","StdDesignation","FCmaterial","FClibrary"
+"9 SMnPb 28 K DIN 1651","St","Standard/Metal/Steel/Steel-Generic.FCMat","System"
+"St50 K DIN 1652","St","Standard/Metal/Steel/Steel-Generic.FCMat","System"
